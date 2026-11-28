@@ -284,7 +284,7 @@ bg_b = torch.full((frame_height, frame_width), bg_b_color, device=device)
 image = torch.stack([bg_r, bg_g, bg_b], dim=-1)
 
 image[hit_mask] = sphere_color * shading[hit_mask][..., None]
-image[hit_mask] += light_color * specular[hit_mask][..., None]
+image[hit_mask] += light_color * specular[hit_mask][..., None] * specular_component
 
 image = torch.clamp(image, min=0.0, max=1.0)
 image = (image * 255).byte().cpu().numpy()

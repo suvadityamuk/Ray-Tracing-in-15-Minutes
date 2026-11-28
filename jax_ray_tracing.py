@@ -207,7 +207,7 @@ bg = jnp.array([bg_r_color, bg_g_color, bg_b_color])
 background = jnp.broadcast_to(bg, (frame_height, frame_width, 3))
 
 # Compute sphere pixel colors: object color * shading + light color * specular
-sphere_pixel_color = sphere_color * shading[..., None] + light_color * specular[..., None]
+sphere_pixel_color = sphere_color * shading[..., None] + light_color * specular[..., None] * specular_component
 
 # Use jnp.where to select between sphere color and background
 # hit_mask is (H, W), expand to (H, W, 1) for broadcasting with (H, W, 3)
